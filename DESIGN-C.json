@@ -1,0 +1,73 @@
+{
+  "_provenance": {
+    "writtenBy": "stardust:direct (via stardust:uplift)",
+    "writtenAt": "2026-06-18T16:46:00.000Z",
+    "mode": "Mode A — brand-faithful",
+    "variant": "C",
+    "variantRole": "Cinematic — photography re-foregrounding with arrival motion",
+    "whatIfCandidate": "Photography re-foregrounding (#2)",
+    "capturedTraitAmplified": "fieldwork photography — banner_5.jpg",
+    "differentiationFromA": [
+      "Hero: full-viewport photography (85vh) vs constrained panel (480px)",
+      "Motion: arrival cinematic register vs static"
+    ],
+    "differentiationFromB": [
+      "Ground: warm off-white + photography vs deep teal",
+      "Motion: cinematic arrival vs static"
+    ]
+  },
+  "colors": {
+    "background": "#f2f0ee",
+    "surface": "#ffffff",
+    "primary": "#f3901d",
+    "secondary": "#74a391",
+    "text": "#333333",
+    "textInverted": "#ffffff",
+    "surfaceDark": "#353435",
+    "linkHover": "#985100",
+    "heroScrim": "rgba(53,52,53,0.68)"
+  },
+  "typography": {
+    "headingFont": "Open Sans",
+    "bodyFont": "Open Sans",
+    "h1": { "size": "52px", "weight": "700" },
+    "h2": { "size": "32px", "weight": "600" },
+    "h3": { "size": "22px", "weight": "500" },
+    "body": { "size": "16px", "weight": "400" },
+    "eyebrow": { "size": "11px", "weight": "700", "letterSpacing": "0.12em" }
+  },
+  "rounded": "4px",
+  "spacing": {
+    "sectionPadding": { "desktop": "64px", "mobile": "40px" },
+    "contentMaxWidth": "1200px"
+  },
+  "extensions": {
+    "motion": {
+      "register": "arrival",
+      "registerSource": "auto-picked",
+      "heroPhoto": "stardust/current/assets/media/banner_5.jpg",
+      "tokenDefaults": {
+        "easings": {
+          "entrance": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+          "transition": "cubic-bezier(0.42, 0, 0, 1)"
+        },
+        "durations": { "enter": 700, "stagger": 90 },
+        "parallax": { "translate": 35, "fade": 0.55, "rangeStart": 0, "range": 80 }
+      },
+      "reducedMotionFallback": "all transforms removed, transitions 0ms, countups disabled"
+    },
+    "divergence": {
+      "mode": "brand-faithful",
+      "brand_faithful_inversions": [
+        "carousel → full-viewport-photo-hero",
+        "no-H1/H2 → full-heading-hierarchy",
+        "orange-on-everything → orange-accent-only",
+        "static → arrival-motion-register"
+      ]
+    },
+    "iaPriorities": [
+      { "label": "Data access", "position": "hero + researcher-hub", "mutability": "locked" },
+      { "label": "GSS Data Explorer", "position": "section-3", "mutability": "locked" }
+    ]
+  }
+}

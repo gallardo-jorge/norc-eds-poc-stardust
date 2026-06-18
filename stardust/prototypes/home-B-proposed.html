@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GSS — General Social Survey (Variant B: Teal as Institutional Ground)</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #3d6b5d;
+    --bg-light: #4d8270;
+    --bg-dark: #2e5449;
+    --bg-darkest: #1e3d33;
+    --surface: #ffffff;
+    --surface-tint: #f0f6f4;
+    --primary: #f3901d;
+    --text-on-teal: #ffffff;
+    --text-on-teal-muted: rgba(255,255,255,0.75);
+    --text-dark: #1a2e28;
+    --text-body: #333333;
+    --muted-teal: #74a391;
+    --max-w: 1200px;
+    --pad: 64px;
+    --font: 'Open Sans', sans-serif;
+    --radius: 4px;
+  }
+  body { font-family: var(--font); background: var(--bg); color: var(--text-on-teal); line-height: 1.65; }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { color: #c8750f; text-decoration: underline; }
+  .container { max-width: var(--max-w); margin: 0 auto; padding: 0 32px; }
+
+  /* NAV */
+  nav { background: var(--bg-dark); height: 56px; display: flex; align-items: center; position: sticky; top: 0; z-index: 100; }
+  nav .container { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+  .nav-logo { display: flex; align-items: center; gap: 16px; }
+  .nav-logo img { height: 36px; width: auto; filter: brightness(0) invert(1); }
+  .nav-logo .divider { width: 1px; height: 28px; background: rgba(255,255,255,0.2); }
+  .nav-links { display: flex; gap: 24px; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.85); font-size: 14px; font-weight: 500; }
+  .nav-links a:hover { color: white; text-decoration: none; }
+  .nav-links .cta-link { background: var(--primary); color: white; padding: 6px 14px; border-radius: var(--radius); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .nav-links .cta-link:hover { background: #c8750f; color: white; text-decoration: none; }
+
+  /* HERO — teal-grounded, no photo */
+  .hero { background: var(--bg); padding: 96px 0 80px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; right: -100px; top: -100px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(116,163,145,0.25) 0%, transparent 70%); pointer-events: none; }
+  .hero::after { content: ''; position: absolute; left: -60px; bottom: -60px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(243,144,29,0.08) 0%, transparent 70%); pointer-events: none; }
+  .hero .container { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .hero-left {}
+  .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-teal); margin-bottom: 16px; }
+  .hero h1 { font-size: 52px; font-weight: 700; line-height: 1.05; color: var(--text-on-teal); margin-bottom: 20px; }
+  .hero-body { font-size: 17px; color: var(--text-on-teal-muted); line-height: 1.65; margin-bottom: 32px; max-width: 480px; }
+  .btn { display: inline-block; background: var(--primary); color: white; padding: 13px 30px; border-radius: var(--radius); font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; transition: background 0.2s; }
+  .btn:hover { background: #c8750f; color: white; text-decoration: none; }
+  .btn-ghost { background: transparent; border: 2px solid rgba(255,255,255,0.4); color: white; }
+  .btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.7); color: white; }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .hero-right { display: flex; flex-direction: column; gap: 16px; }
+  .hero-stat-card { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; padding: 20px 24px; display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; backdrop-filter: blur(4px); }
+  .hero-stat-number { font-size: 36px; font-weight: 700; color: var(--primary); line-height: 1; }
+  .hero-stat-label { font-size: 14px; color: var(--text-on-teal-muted); line-height: 1.4; }
+  .hero-stat-label strong { display: block; color: white; font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+
+  /* RESEARCHER HUB */
+  .researcher-hub { background: var(--bg-light); padding: 32px 0; border-top: 1px solid rgba(255,255,255,0.1); border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .hub-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted-teal); margin-bottom: 16px; }
+  .hub-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .hub-tile { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 10px; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
+  .hub-tile:hover { background: rgba(255,255,255,0.2); border-color: var(--primary); }
+  .hub-tile-label { font-size: 15px; font-weight: 600; color: white; }
+  .hub-tile-sub { font-size: 12px; color: var(--text-on-teal-muted); }
+  .hub-tile-arrow { font-size: 18px; color: var(--primary); margin-top: auto; }
+
+  /* SECTIONS */
+  section { padding: var(--pad) 0; }
+  section.on-surface { background: var(--surface-tint); }
+  .section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted-teal); margin-bottom: 12px; }
+  .section-label.on-surface { color: var(--primary); }
+  h2.section-title { font-size: 32px; font-weight: 600; line-height: 1.25; color: var(--text-on-teal); margin-bottom: 16px; }
+  h2.section-title.dark { color: var(--text-dark); }
+  .section-body { font-size: 16px; line-height: 1.65; color: var(--text-on-teal-muted); max-width: 720px; }
+  .section-body.dark { color: var(--text-body); }
+
+  /* CARDS */
+  .card { background: var(--surface); border-radius: var(--radius); padding: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+  .card h3 { font-size: 18px; font-weight: 600; color: var(--text-dark); margin-bottom: 10px; }
+  .card p { font-size: 14px; color: var(--text-body); line-height: 1.6; }
+  .card .date { font-size: 12px; color: #888; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .card .btn { margin-top: 16px; font-size: 13px; padding: 10px 22px; }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+
+  /* EXPLORER */
+  .explorer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .explorer-img { width: 100%; border-radius: var(--radius); box-shadow: 0 8px 32px rgba(0,0,0,0.25); }
+
+  /* NEWS */
+  .news-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 32px; }
+  .news-col h2 { font-size: 22px; font-weight: 600; color: var(--text-dark); margin-bottom: 20px; }
+  .news-item { padding-bottom: 20px; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 20px; }
+  .news-item:last-child { border-bottom: none; }
+  .news-source { font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .news-item h4 { font-size: 15px; font-weight: 600; color: var(--text-dark); line-height: 1.4; margin-bottom: 6px; }
+  .news-item p { font-size: 13px; color: var(--text-body); line-height: 1.6; }
+  .news-date { font-size: 12px; color: #888; margin-top: 8px; }
+
+  /* JOURNALISTS */
+  .journalists { background: var(--bg-dark); }
+  .journalists h2.section-title { color: white; }
+  .journalists .section-body { color: rgba(255,255,255,0.75); }
+
+  /* FOOTER */
+  footer { background: var(--bg-darkest); padding: 48px 0 32px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+  .footer-p { font-size: 14px; color: rgba(255,255,255,0.55); margin-top: 8px; line-height: 1.6; }
+  .footer-heading { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.35); margin-bottom: 12px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-links a { font-size: 14px; color: rgba(255,255,255,0.55); }
+  .footer-links a:hover { color: white; text-decoration: none; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); margin-top: 40px; padding-top: 20px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.3); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <div class="nav-logo">
+      <img src="../../assets/logo.png" alt="GSS" onerror="this.style.display='none'">
+      <span class="divider"></span>
+      <img src="../../assets/norc-logo.png" alt="NORC" height="24" onerror="this.style.display='none'">
+    </div>
+    <div class="nav-links">
+      <a href="#">About</a>
+      <a href="#">Data</a>
+      <a href="#">Documentation</a>
+      <a href="#">Media</a>
+      <a href="#">50th Anniversary</a>
+      <a href="#" class="cta-link">Get the Data</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-left">
+      <p class="hero-eyebrow">General Social Survey · Since 1972</p>
+      <h1>The General Social Survey</h1>
+      <p class="hero-body">America's most rigorous and widely cited source of data on public attitudes, behaviors, and social change — collected continuously for over 50 years.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn">Get the Data</a>
+        <a href="#" class="btn btn-ghost">Explore the Data</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stat-card">
+        <div class="hero-stat-number">50+</div>
+        <div class="hero-stat-label"><strong>Years of continuous data</strong>Annual survey since 1972</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="hero-stat-number">68K+</div>
+        <div class="hero-stat-label"><strong>Respondents surveyed</strong>Cumulative cross-sectional</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="hero-stat-number">1,000+</div>
+        <div class="hero-stat-label"><strong>Variables tracked</strong>Attitudes, behaviors, attributes</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESEARCHER HUB -->
+<div class="researcher-hub">
+  <div class="container">
+    <p class="hub-label">Quick access</p>
+    <div class="hub-grid">
+      <div class="hub-tile">
+        <div class="hub-tile-label">Get the Data</div>
+        <div class="hub-tile-sub">SAS · Stata · SPSS</div>
+        <div class="hub-tile-arrow">→</div>
+      </div>
+      <div class="hub-tile">
+        <div class="hub-tile-label">Data Explorer</div>
+        <div class="hub-tile-sub">Browse &amp; analyze</div>
+        <div class="hub-tile-arrow">→</div>
+      </div>
+      <div class="hub-tile">
+        <div class="hub-tile-label">Documentation</div>
+        <div class="hub-tile-sub">Codebook &amp; methods</div>
+        <div class="hub-tile-arrow">→</div>
+      </div>
+      <div class="hub-tile">
+        <div class="hub-tile-label">Questionnaires</div>
+        <div class="hub-tile-sub">Survey instruments</div>
+        <div class="hub-tile-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT + ANNOUNCEMENT -->
+<section>
+  <div class="container">
+    <p class="section-label">About the GSS</p>
+    <h2 class="section-title">The General Social Survey</h2>
+    <p class="section-body">The 2024 GSS Cross-section data, featuring a multi-mode design, is now available. These data, collected between April and December of 2024, include historically repeated measures and new data related to digital societies, national identity and citizenship, and mental health stigma.</p>
+    <div class="about-grid" style="margin-top:32px;">
+      <div class="card">
+        <div class="date">May 22, 2025 &nbsp;·&nbsp; <span style="background:#fff5eb;color:#f3901d;font-size:11px;font-weight:700;padding:2px 8px;border-radius:2px;text-transform:uppercase">New</span></div>
+        <h3>2024 Cross-Sectional Data Now Available</h3>
+        <p>The 2024 cross-sectional data, along with the cumulative cross-sectional file, is now available in SAS, Stata, and SPSS formats.</p>
+        <a href="#" class="btn">Get the Data</a>
+      </div>
+      <div class="card">
+        <div class="date">GSS Anniversary</div>
+        <h3>50 Years of the General Social Survey</h3>
+        <p>Since 1972, NORC's General Social Survey has been one of the nation's most rigorous and widely used sources of data on the attitudes, behaviors, and attributes of the American public.</p>
+        <a href="#" class="btn" style="background:transparent;color:var(--primary);border:2px solid var(--primary)">Find out more</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DATA EXPLORER -->
+<section class="on-surface">
+  <div class="container">
+    <div class="explorer-grid">
+      <div>
+        <p class="section-label on-surface">Interactive Tool</p>
+        <h2 class="section-title dark">GSS Data Explorer</h2>
+        <p class="section-body dark">From NORC at the University of Chicago, the GSS Data Explorer makes it easier than ever to use the data collected by the GSS. Find and analyze the data you need, save datasets, or generate custom extracts to analyze in your own statistical program.</p>
+        <a href="#" class="btn" style="margin-top:24px">Start Exploring</a>
+      </div>
+      <div>
+        <img class="explorer-img" src="../../assets/media/gss_explorer.jpg" alt="GSS Data Explorer interface">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS GRID -->
+<section>
+  <div class="container">
+    <div class="news-grid">
+      <div class="news-col">
+        <h2>Announcements</h2>
+        <div class="news-item">
+          <div class="news-date">May 22, 2025</div>
+          <h4>2024 Cross-Sectional Data Released</h4>
+          <p>The 2024 General Social Survey cross-sectional data is now available in SAS, Stata, and SPSS formats.</p>
+          <a href="#" style="font-size:13px;font-weight:600;color:var(--primary)">Read More →</a>
+        </div>
+        <div class="news-item">
+          <div class="news-date">May 17, 2023</div>
+          <h4>2022 Cross-Sectional Data Released</h4>
+          <p>The 2022 data is now available in SAS and Stata formats.</p>
+          <a href="#" style="font-size:13px;font-weight:600;color:var(--primary)">Read More →</a>
+        </div>
+      </div>
+      <div class="news-col">
+        <h2>GSS in the News</h2>
+        <div class="news-item">
+          <div class="news-source">NORC.org</div>
+          <h4>GSS Creates Social Media Archive</h4>
+          <p>NORC gives social scientists an easy way to fold social media into their research with the General Social Media Archive.</p>
+          <div class="news-date">December 14, 2022</div>
+        </div>
+        <div class="news-item">
+          <div class="news-source">The Wall Street Journal</div>
+          <h4>Why This Economic Boom Can't Lift America's Spirits</h4>
+          <p>For the first time, Americans saying they're "not too happy" outnumber those saying they're "very happy," per the GSS.</p>
+          <div class="news-date">February 22, 2022</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNALISTS -->
+<section class="journalists">
+  <div class="container">
+    <p class="section-label">Media Resources</p>
+    <h2 class="section-title">For Journalists</h2>
+    <p class="section-body">The GSS is frequently referenced in the New York Times, the Wall Street Journal, and the Associated Press. We provide expert context and data access for media inquiries.</p>
+    <a href="#" class="btn" style="margin-top:24px">GSS Media Room</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <p style="font-size:15px;font-weight:600;color:rgba(255,255,255,0.85)">GSS — General Social Survey</p>
+        <p class="footer-p">NORC at the University of Chicago<br>300 E. Randolph St., Suite 4600<br>Chicago, IL 60601</p>
+        <p class="footer-p" style="margin-top:8px"><a href="mailto:GSS@norc.org" style="color:var(--primary)">GSS@norc.org</a></p>
+      </div>
+      <div>
+        <div class="footer-heading">Data</div>
+        <ul class="footer-links">
+          <li><a href="#">Get the Data</a></li>
+          <li><a href="#">Data Explorer</a></li>
+          <li><a href="#">Documentation</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Research</div>
+        <ul class="footer-links">
+          <li><a href="#">Reports</a></li>
+          <li><a href="#">Bibliography</a></li>
+          <li><a href="#">Newsletters</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">About</div>
+        <ul class="footer-links">
+          <li><a href="#">About the GSS</a></li>
+          <li><a href="#">Media Room</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright © 2026 NORC at the University of Chicago. All rights reserved.</p>
+      <div style="display:flex;gap:24px">
+        <a href="#" style="font-size:13px;color:rgba(255,255,255,0.35)">Terms</a>
+        <a href="#" style="font-size:13px;color:rgba(255,255,255,0.35)">Privacy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

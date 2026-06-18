@@ -1,0 +1,56 @@
+{
+  "_provenance": {
+    "writtenBy": "stardust:direct (via stardust:uplift)",
+    "writtenAt": "2026-06-18T16:46:00.000Z",
+    "mode": "Mode A — brand-faithful (palette within captured surface; teal is captured color)",
+    "variant": "B",
+    "variantRole": "Color-ladder re-weighting — teal as primary ground",
+    "whatIfCandidate": "Color-ladder re-weighting (#6)",
+    "capturedTraitAmplified": "#74a391 teal",
+    "differentiationFromA": [
+      "Primary ground: teal (#3d6b5d) vs warm off-white (#f2f0ee)",
+      "Hero: teal-grounded no-photo vs constrained-photo panel",
+      "Text: white-on-teal (above fold) vs dark-on-light",
+      "Nav: deep teal (#2e5449) vs near-black (#353435)"
+    ]
+  },
+  "colors": {
+    "background": "#3d6b5d",
+    "backgroundLight": "#4d8270",
+    "surface": "#ffffff",
+    "surfaceLight": "#f0f6f4",
+    "primary": "#f3901d",
+    "text": "#ffffff",
+    "textDark": "#333333",
+    "surfaceDark": "#2e5449",
+    "tealMid": "#74a391"
+  },
+  "typography": {
+    "headingFont": "Open Sans",
+    "bodyFont": "Open Sans",
+    "h1": { "size": "52px", "weight": "700" },
+    "h2": { "size": "32px", "weight": "600" },
+    "h3": { "size": "22px", "weight": "500" },
+    "body": { "size": "16px", "weight": "400" }
+  },
+  "rounded": "4px",
+  "spacing": {
+    "sectionPadding": { "desktop": "64px", "mobile": "40px" },
+    "contentMaxWidth": "1200px"
+  },
+  "extensions": {
+    "divergence": {
+      "mode": "brand-faithful",
+      "whatIfCandidate": "color-ladder-re-weighting",
+      "brand_faithful_inversions": [
+        "warm-off-white-ground → teal-ground",
+        "orange-dominant → orange-accent-only",
+        "dark-nav → deep-teal-nav"
+      ]
+    },
+    "iaPriorities": [
+      { "label": "Data access", "position": "hero + researcher-hub", "mutability": "locked" },
+      { "label": "GSS Data Explorer", "position": "section-3", "mutability": "locked" }
+    ]
+  }
+}

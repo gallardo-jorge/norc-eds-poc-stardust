@@ -1,0 +1,166 @@
+{
+  "_provenance": {
+    "writtenBy": "stardust:extract",
+    "writtenAt": "2026-06-18T16:40:04.796Z",
+    "readArtifacts": ["https://gss.norc.org/"],
+    "renderedBy": "playwright@1.61.0",
+    "fetchedAt": "2026-06-18T16:40:04.796Z",
+    "waitMs": 4198,
+    "waitMode": "medium",
+    "httpStatus": 200
+  },
+  "page": {
+    "url": "https://gss.norc.org/",
+    "slug": "home",
+    "title": "GSS",
+    "description": null,
+    "ogImage": null,
+    "themeColor": null
+  },
+  "headingOutline": [
+    { "level": "h3", "text": "For Journalists", "fontSize": "24px", "fontFamily": "Open Sans", "fontWeight": "500" },
+    { "level": "h3", "text": "Announcements", "fontSize": "24px", "fontFamily": "Open Sans", "fontWeight": "500" },
+    { "level": "h3", "text": "Quick Links", "fontSize": "24px", "fontFamily": "Open Sans", "fontWeight": "500" },
+    { "level": "h3", "text": "Invited to Participate?", "fontSize": "24px", "fontFamily": "Open Sans", "fontWeight": "500" },
+    { "level": "h3", "text": "GSS in the News", "fontSize": "24px", "fontFamily": "Open Sans", "fontWeight": "500" }
+  ],
+  "navigation": {
+    "primaryNav": ["About", "Data", "Documentation", "Media", "For Survey Participants", "50th Anniversary"],
+    "utilityNav": ["Errata", "GSS Data Explorer", "Contact"]
+  },
+  "sections": [
+    {
+      "index": 0,
+      "type": "hero-carousel",
+      "heading": null,
+      "body": [
+        "Release 3 of the 2024 GSS Cross-section data are now available. This updated data features questions related to household pets, credit history, social networks, importance of cultural values, and interviewer characteristics and observations.",
+        "GSS 50th Anniversary — Celebrating 50 years! Since 1972, NORC's General Social Survey has been one of the nation's most rigorous and widely used sources of data on the attitudes, behaviors, and attributes of the American public."
+      ],
+      "ctas": [{ "label": "Find out more", "href": "#" }],
+      "media": [
+        { "type": "img", "src": "https://gss.norc.org/content/dam/gss/home/image/banner_5.jpg", "localPath": "stardust/current/assets/media/banner_5.jpg", "width": 1200, "height": 500 },
+        { "type": "img", "src": "https://gss.norc.org/content/dam/gss/home/image/banner_6.jpg", "localPath": "stardust/current/assets/media/banner_6.jpg", "width": 1200, "height": 502 },
+        { "type": "img", "src": "https://gss.norc.org/content/dam/gss/home/image/banner_4.jpg", "localPath": "stardust/current/assets/media/banner_4.jpg", "width": 1200, "height": 500 }
+      ],
+      "bgColor": "rgb(243, 144, 29)"
+    },
+    {
+      "index": 1,
+      "type": "intro-description",
+      "heading": "The General Social Survey",
+      "body": [
+        "The 2024 GSS Cross-section data, featuring a multi-mode design, is now available. These data, collected between April and December of 2024, include historically repeated measures and new data related to digital societies, national identity and citizenship, and mental health stigma."
+      ],
+      "bgColor": "rgb(242, 240, 238)"
+    },
+    {
+      "index": 2,
+      "type": "announcement-card",
+      "heading": "New 2024 Data",
+      "body": [
+        "New 2024 GSS Cross-Sectional Data Now Available. The 2024 cross-sectional data, along with the cumulative cross-sectional file for the General Social Survey (GSS), is now available in SAS, Stata, and SPSS formats."
+      ],
+      "ctas": [{ "label": "GET THE DATA", "href": "https://gss.norc.org/get-the-data.html" }],
+      "bgColor": "rgb(242, 240, 238)"
+    },
+    {
+      "index": 3,
+      "type": "feature-cta",
+      "heading": "GSS Data Explorer",
+      "body": [
+        "GSS Data Explorer, from NORC at the University of Chicago, makes it easier than ever to use the data collected by the GSS. You can find and analyze the GSS data you need, save datasets, or generate custom extracts to analyze in your own statistical program."
+      ],
+      "ctas": [{ "label": "Start Exploring", "href": "#" }],
+      "media": [{ "type": "img", "src": "https://gss.norc.org/content/dam/gss/home/image/gss_explorer.jpg", "localPath": "stardust/current/assets/media/gss_explorer.jpg", "width": 750, "height": 451 }],
+      "bgColor": "rgb(255, 255, 255)"
+    },
+    {
+      "index": 4,
+      "type": "sidebar-widget",
+      "heading": "For Journalists",
+      "body": [
+        "The GSS is one of the most influential studies in the social sciences, and is frequently referenced in leading publications, including the New York Times, the Wall Street Journal, and the Associated Press."
+      ],
+      "ctas": [{ "label": "GSS Media Room", "href": "#" }]
+    },
+    {
+      "index": 5,
+      "type": "sidebar-widget",
+      "heading": "Announcements",
+      "body": [
+        "The 2024 General Social Survey (GSS) cross-sectional data, along with the cumulative cross-sectional file, is now available in SAS, Stata, and SPSS formats. (May 22, 2025)",
+        "The 2022 cross-sectional data, along with the cumulative cross-sectional file for the General Social Survey (GSS), is now available in SAS and Stata formats. (May 17, 2023)"
+      ],
+      "ctas": [{ "label": "View All", "href": "#" }]
+    },
+    {
+      "index": 6,
+      "type": "sidebar-widget",
+      "heading": "Quick Links",
+      "links": [
+        "GSS Data Set", "GSS Documentation", "GSS Questionnaires", "GSS Newsletters",
+        "GSS Bibliography", "GSS FAQs", "GSS Reports", "Cross-National Reports",
+        "Methodological Reports", "Project Reports", "Social Change Reports",
+        "Topical Reports", "GSS Video Series", "ISSP", "Quality of Working Life"
+      ]
+    },
+    {
+      "index": 7,
+      "type": "sidebar-widget",
+      "heading": "Invited to Participate?",
+      "body": [
+        "Has NORC contacted you to participate in the General Social Survey? If so, be sure to check out our Survey Participants page to learn more about the GSS, how your responses will be used and why your voice matters!"
+      ],
+      "ctas": [{ "label": "Learn More", "href": "#" }]
+    },
+    {
+      "index": 8,
+      "type": "news-feed",
+      "heading": "GSS in the News",
+      "body": [
+        "Advisory: General Social Survey Has Created Social Media Archive, a New Source for Public Opinion Data (NORC.org, December 14, 2022)",
+        "U.S. Why This Economic Boom Can't Lift America's Spirits (The Wall Street Journal, February 22, 2022)",
+        "Still Feeling Pandemic Miserable? There Are Ways to Dig Out (February 01, 2022)"
+      ],
+      "ctas": [{ "label": "View More GSS News Articles", "href": "#" }]
+    }
+  ],
+  "footer": {
+    "address": "300 E. Randolph St., Suite 4600 Chicago, IL 60601",
+    "email": "GSS@norc.org",
+    "links": ["FAQ", "Terms and Conditions", "Privacy"],
+    "copyright": "Copyright © 2026 NORC. All rights reserved.",
+    "supportedBy": ["NSF (National Science Foundation)", "NORC at the University of Chicago"]
+  },
+  "media": {
+    "images": [
+      { "src": "https://gss.norc.org/content/experience-fragments/norc/us/en/gss/header/master/_jcr_content/root/columncontainer/column0/image.coreimg.png/1657825749641/gss-logo.png", "localPath": "stardust/current/assets/logo.png", "role": "logo", "width": 183, "height": 92 },
+      { "src": "https://gss.norc.org/content/experience-fragments/norc/us/en/gss/header/master/_jcr_content/root/columncontainer/column1/image.coreimg.png/1671134796408/norc-logo.png", "localPath": "stardust/current/assets/norc-logo.png", "role": "org-logo", "width": 1280, "height": 185 }
+    ]
+  },
+  "computedStyle": {
+    "bgColors": [
+      { "value": "rgb(242, 240, 238)", "hex": "#f2f0ee", "count": 11, "role": "page-background" },
+      { "value": "rgb(255, 255, 255)", "hex": "#ffffff", "count": 8, "role": "surface-light" },
+      { "value": "rgb(243, 144, 29)", "hex": "#f3901d", "count": 8, "role": "primary-accent-bg" },
+      { "value": "rgb(116, 163, 145)", "hex": "#74a391", "count": 5, "role": "secondary-teal" },
+      { "value": "rgb(53, 52, 53)", "hex": "#353435", "count": 2, "role": "dark-surface" }
+    ],
+    "textColors": [
+      { "value": "rgb(51, 51, 51)", "hex": "#333333", "count": 295, "role": "body-text" },
+      { "value": "rgb(243, 144, 29)", "hex": "#f3901d", "count": 35, "role": "accent-text" },
+      { "value": "rgb(255, 255, 255)", "hex": "#ffffff", "count": 19, "role": "inverted-text" },
+      { "value": "rgb(152, 81, 0)", "hex": "#985100", "count": 22, "role": "link-hover" },
+      { "value": "rgb(102, 102, 102)", "hex": "#666666", "count": 13, "role": "muted-text" }
+    ],
+    "fontFamilies": [
+      { "name": "Open Sans", "count": 201, "role": "primary" },
+      { "name": "roboto", "count": 75, "role": "secondary" }
+    ],
+    "borderRadii": [
+      { "value": "50%", "count": 2, "use": "circle/pill elements" },
+      { "value": "4px", "count": 1, "use": "buttons" }
+    ]
+  }
+}

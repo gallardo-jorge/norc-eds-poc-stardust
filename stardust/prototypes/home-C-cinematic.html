@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GSS — General Social Survey (Variant C: Cinematic — Arrival Register)</title>
+<!--
+  _provenance:
+    writtenBy: stardust:prototype (via stardust:uplift)
+    writtenAt: 2026-06-18T16:50:00.000Z
+    variant: C
+    motionRegister: arrival
+    registerSource: auto-picked (civic-formal + institutional + brand)
+    whatIfCandidate: photography-re-foregrounding
+    reducedMotionFallback: all transforms 0ms under prefers-reduced-motion:reduce
+-->
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    /* arrival register token defaults */
+    --entrance-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-ease: cubic-bezier(0.42, 0, 0, 1);
+    --enter-duration: 700ms;
+    --stagger: 90ms;
+    --parallax-translate: 35vh;
+    --parallax-fade: 0.55;
+    --bg: #f2f0ee; --surface: #fff; --primary: #f3901d;
+    --secondary: #74a391; --text: #333; --text-inv: #fff;
+    --dark: #353435; --link-hover: #985100; --muted: #868797;
+    --max-w: 1200px; --pad: 64px;
+    --font: 'Open Sans', sans-serif; --radius: 4px;
+  }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.65; overflow-x: hidden; }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { color: var(--link-hover); text-decoration: underline; }
+  .container { max-width: var(--max-w); margin: 0 auto; padding: 0 32px; }
+
+  /* ──── NAV ──── */
+  nav { background: rgba(53,52,53,0.0); height: 56px; display: flex; align-items: center; position: fixed; top: 0; left: 0; right: 0; z-index: 100; transition: background 0.4s var(--transition-ease), backdrop-filter 0.4s; }
+  nav.scrolled { background: rgba(53,52,53,0.95); backdrop-filter: blur(8px); }
+  nav .container { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+  .nav-logo { display: flex; align-items: center; gap: 16px; }
+  .nav-logo img { height: 36px; width: auto; }
+  .nav-logo .divider { width: 1px; height: 28px; background: rgba(255,255,255,0.25); }
+  .nav-links { display: flex; gap: 24px; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.9); font-size: 14px; font-weight: 500; }
+  .nav-links a:hover { color: white; text-decoration: none; }
+  .nav-links .cta-link { background: var(--primary); color: white; padding: 6px 14px; border-radius: var(--radius); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .nav-links .cta-link:hover { background: var(--link-hover); color: white; text-decoration: none; }
+
+  /* ──── HERO — full-viewport photography + arrival ──── */
+  .hero { height: 85vh; min-height: 600px; position: relative; overflow: hidden; }
+  .hero-photo-wrap { position: absolute; inset: -20%; /* extra canvas for parallax travel */ display: flex; align-items: center; justify-content: center; }
+  .hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; will-change: transform; }
+  .hero-scrim { position: absolute; inset: 0; background: linear-gradient(to right, rgba(53,52,53,0.78) 48%, rgba(53,52,53,0.15) 100%); transition: background 0.3s; }
+  .hero-content { position: absolute; inset: 0; display: flex; align-items: center; padding-top: 56px; }
+  .hero-content .container { max-width: 660px; }
+
+  /* Hero text enter animations */
+  [data-anim="enterUp"] { opacity: 0; transform: translateY(40px); }
+  [data-anim="enterUp"].entered { opacity: 1; transform: translateY(0); transition: opacity var(--enter-duration) var(--entrance-ease), transform var(--enter-duration) var(--entrance-ease); }
+
+  .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--primary); margin-bottom: 18px; }
+  .hero h1 { font-size: 56px; font-weight: 700; line-height: 1.0; color: white; margin-bottom: 20px; }
+  .hero-body { font-size: 17px; color: rgba(255,255,255,0.85); line-height: 1.65; margin-bottom: 32px; max-width: 500px; }
+  .btn { display: inline-block; background: var(--primary); color: white; padding: 13px 30px; border-radius: var(--radius); font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; transition: background 0.2s; }
+  .btn:hover { background: var(--link-hover); color: white; text-decoration: none; }
+  .btn-outline { background: transparent; border: 2px solid rgba(255,255,255,0.55); color: white; }
+  .btn-outline:hover { background: rgba(255,255,255,0.12); border-color: white; color: white; }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  /* Rising plate — post-hero block covers hero on scroll */
+  .rising-plate-trigger { position: relative; z-index: 2; }
+  .rising-plate-trigger::before { content: ''; position: absolute; top: -60px; left: 0; right: 0; height: 60px; background: var(--dark); }
+
+  /* ──── STAT STRIP ──── */
+  .stat-strip { background: var(--dark); padding: 28px 0; position: relative; z-index: 2; }
+  .stat-strip .container { display: flex; justify-content: center; gap: 80px; }
+  .stat { text-align: center; }
+  .stat-number { font-size: 32px; font-weight: 700; color: var(--primary); line-height: 1; transition: color 0.3s; }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; }
+
+  /* Section entrance — scroll-triggered */
+  [data-scroll-anim] { opacity: 0; transform: translateY(40px); transition: opacity var(--enter-duration) var(--entrance-ease), transform var(--enter-duration) var(--entrance-ease); }
+  [data-scroll-anim].in-view { opacity: 1; transform: translateY(0); }
+
+  /* ──── RESEARCHER HUB ──── */
+  .researcher-hub { background: var(--bg); padding: 32px 0; border-bottom: 1px solid rgba(0,0,0,0.08); position: relative; z-index: 2; }
+  .hub-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+  .hub-tile { background: var(--surface); padding: 24px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; cursor: pointer; border-radius: var(--radius); transition: box-shadow 0.25s var(--transition-ease), transform 0.25s var(--transition-ease); }
+  .hub-tile:hover { box-shadow: 0 4px 20px rgba(243,144,29,0.2); transform: translateY(-2px); }
+  .hub-icon { width: 40px; height: 40px; background: #fff5eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .hub-icon svg { width: 20px; height: 20px; fill: var(--primary); }
+  .hub-tile-label { font-size: 14px; font-weight: 600; color: var(--dark); }
+  .hub-tile-sub { font-size: 12px; color: var(--muted); }
+
+  /* ──── SECTIONS ──── */
+  section { padding: var(--pad) 0; position: relative; z-index: 2; }
+  section.alt { background: var(--surface); }
+  .section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--primary); margin-bottom: 12px; }
+  h2.section-title { font-size: 32px; font-weight: 600; line-height: 1.25; color: var(--dark); margin-bottom: 16px; }
+  .section-body { font-size: 16px; line-height: 1.65; color: var(--text); max-width: 720px; }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 32px; }
+  .card { background: var(--surface); border-radius: var(--radius); padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); transition: box-shadow 0.3s; }
+  .card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+  .card h3 { font-size: 18px; font-weight: 600; color: var(--dark); margin-bottom: 10px; }
+  .card p { font-size: 14px; color: var(--text); line-height: 1.6; }
+  .card .date { font-size: 12px; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .card .btn { margin-top: 16px; font-size: 13px; padding: 10px 22px; }
+
+  .explorer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; margin-top: 32px; }
+  .explorer-img { width: 100%; border-radius: var(--radius); box-shadow: 0 8px 32px rgba(0,0,0,0.12); transition: box-shadow 0.4s, transform 0.4s var(--transition-ease); }
+  .explorer-img:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.18); transform: scale(1.02); }
+
+  .news-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 32px; }
+  .news-col h2 { font-size: 22px; font-weight: 600; color: var(--dark); margin-bottom: 20px; }
+  .news-item { padding-bottom: 20px; border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 20px; }
+  .news-item:last-child { border-bottom: none; }
+  .news-source { font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .news-item h4 { font-size: 15px; font-weight: 600; color: var(--dark); line-height: 1.4; margin-bottom: 6px; }
+  .news-item p { font-size: 13px; color: var(--text); line-height: 1.6; }
+  .news-date { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+  .journalists { background: var(--dark); }
+  .journalists .section-label { color: rgba(243,144,29,0.9); }
+  .journalists h2.section-title { color: white; }
+  .journalists .section-body { color: rgba(255,255,255,0.75); }
+  .journalists .btn { background: white; color: var(--dark); }
+  .journalists .btn:hover { background: var(--primary); color: white; }
+
+  footer { background: #2a292a; padding: 48px 0 32px; position: relative; z-index: 2; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+  .footer-p { font-size: 14px; color: rgba(255,255,255,0.55); margin-top: 8px; line-height: 1.6; }
+  .footer-heading { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.35); margin-bottom: 12px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-links a { font-size: 14px; color: rgba(255,255,255,0.55); }
+  .footer-links a:hover { color: white; text-decoration: none; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); margin-top: 40px; padding-top: 20px; display: flex; justify-content: space-between; }
+  .footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.3); }
+
+  /* ──── REDUCED MOTION ──── */
+  @media (prefers-reduced-motion: reduce) {
+    [data-anim="enterUp"], [data-scroll-anim] { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .hero-photo { transform: none !important; }
+    .hub-tile, .card, .explorer-img { transition: none !important; transform: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="site-nav">
+  <div class="container">
+    <div class="nav-logo">
+      <img src="../../assets/logo.png" alt="GSS" onerror="this.style.display='none'">
+      <span class="divider"></span>
+      <img src="../../assets/norc-logo.png" alt="NORC" height="24" onerror="this.style.display='none'">
+    </div>
+    <div class="nav-links">
+      <a href="#">About</a>
+      <a href="#">Data</a>
+      <a href="#">Documentation</a>
+      <a href="#">Media</a>
+      <a href="#">50th Anniversary</a>
+      <a href="#" class="cta-link">Get the Data</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO — full-viewport photography, arrival register -->
+<section class="hero" style="padding:0" id="hero">
+  <div class="hero-photo-wrap" id="hero-photo-wrap">
+    <img class="hero-photo" id="hero-photo" src="../../assets/media/banner_5.jpg" alt="GSS fieldwork — researcher interviewing survey participant">
+  </div>
+  <div class="hero-scrim" id="hero-scrim"></div>
+  <div class="hero-content">
+    <div class="container">
+      <!-- stagger: eyebrow 0ms, h1 90ms, body 180ms, ctas 270ms -->
+      <p class="hero-eyebrow" data-anim="enterUp" style="transition-delay:0ms">General Social Survey · Since 1972</p>
+      <h1 data-anim="enterUp" style="transition-delay:90ms">The General<br>Social Survey</h1>
+      <p class="hero-body" data-anim="enterUp" style="transition-delay:180ms">America's most rigorous and widely cited source of data on public attitudes, behaviors, and social change — collected continuously for over 50 years.</p>
+      <div class="hero-ctas" data-anim="enterUp" style="transition-delay:270ms">
+        <a href="#" class="btn">Get the Data</a>
+        <a href="#" class="btn btn-outline">Explore the Data</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RISING PLATE + STAT STRIP -->
+<div class="rising-plate-trigger">
+  <div class="stat-strip">
+    <div class="container">
+      <div class="stat"><div class="stat-number" data-countup="50" data-suffix="+">50+</div><div class="stat-label">Years of data</div></div>
+      <div class="stat"><div class="stat-number" data-countup="68000" data-format="abbr">68,000+</div><div class="stat-label">Respondents</div></div>
+      <div class="stat"><div class="stat-number" data-countup="1000" data-suffix="+">1,000+</div><div class="stat-label">Variables tracked</div></div>
+      <div class="stat"><div class="stat-number">Annual</div><div class="stat-label">Since 1972</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- RESEARCHER HUB -->
+<div class="researcher-hub">
+  <div class="container">
+    <div class="hub-grid">
+      <div class="hub-tile" data-scroll-anim style="transition-delay:0ms">
+        <div class="hub-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v2H4zM4 8h10v2H4zM4 12h12v2H4zM4 16h8v2H4z"/></svg></div>
+        <div><div class="hub-tile-label">Get the Data</div><div class="hub-tile-sub">SAS · Stata · SPSS</div></div>
+      </div>
+      <div class="hub-tile" data-scroll-anim style="transition-delay:70ms">
+        <div class="hub-icon"><svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zm0-8h14V7H7v2z"/></svg></div>
+        <div><div class="hub-tile-label">Data Explorer</div><div class="hub-tile-sub">Browse &amp; analyze</div></div>
+      </div>
+      <div class="hub-tile" data-scroll-anim style="transition-delay:140ms">
+        <div class="hub-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg></div>
+        <div><div class="hub-tile-label">Documentation</div><div class="hub-tile-sub">Codebook &amp; methods</div></div>
+      </div>
+      <div class="hub-tile" data-scroll-anim style="transition-delay:210ms">
+        <div class="hub-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6z"/></svg></div>
+        <div><div class="hub-tile-label">Questionnaires</div><div class="hub-tile-sub">Survey instruments</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT + ANNOUNCEMENT -->
+<section>
+  <div class="container">
+    <p class="section-label" data-scroll-anim>About the GSS</p>
+    <h2 class="section-title" data-scroll-anim style="transition-delay:90ms">The General Social Survey</h2>
+    <p class="section-body" data-scroll-anim style="transition-delay:180ms">The 2024 GSS Cross-section data, featuring a multi-mode design, is now available. These data, collected between April and December of 2024, include historically repeated measures and new data related to digital societies, national identity and citizenship, and mental health stigma.</p>
+    <div class="about-grid">
+      <div class="card" data-scroll-anim>
+        <div class="date">May 22, 2025 &nbsp;<span style="background:#fff5eb;color:#f3901d;font-size:11px;font-weight:700;padding:2px 8px;border-radius:2px;text-transform:uppercase">New</span></div>
+        <h3>2024 Cross-Sectional Data Now Available</h3>
+        <p>The 2024 cross-sectional data, along with the cumulative cross-sectional file, is now available in SAS, Stata, and SPSS formats.</p>
+        <a href="#" class="btn">Get the Data</a>
+      </div>
+      <div class="card" data-scroll-anim style="transition-delay:90ms">
+        <div class="date">GSS Anniversary</div>
+        <h3>50 Years of the General Social Survey</h3>
+        <p>Since 1972, NORC's General Social Survey has been one of the nation's most rigorous and widely used sources of data on the attitudes, behaviors, and attributes of the American public.</p>
+        <a href="#" class="btn" style="background:transparent;color:var(--primary);border:2px solid var(--primary)">Find out more</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLORER -->
+<section class="alt">
+  <div class="container">
+    <div class="explorer-grid">
+      <div data-scroll-anim>
+        <p class="section-label">Interactive Tool</p>
+        <h2 class="section-title">GSS Data Explorer</h2>
+        <p class="section-body">From NORC at the University of Chicago, the GSS Data Explorer makes it easier than ever to use the data collected by the GSS. Find and analyze the data you need, save datasets, or generate custom extracts.</p>
+        <a href="#" class="btn" style="margin-top:24px">Start Exploring</a>
+      </div>
+      <div data-scroll-anim style="transition-delay:90ms">
+        <img class="explorer-img" src="../../assets/media/gss_explorer.jpg" alt="GSS Data Explorer">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS GRID -->
+<section>
+  <div class="container">
+    <div class="news-grid">
+      <div class="news-col" data-scroll-anim>
+        <h2>Announcements</h2>
+        <div class="news-item">
+          <div class="news-date">May 22, 2025</div>
+          <h4>2024 Cross-Sectional Data Released</h4>
+          <p>The 2024 General Social Survey cross-sectional data is now available in SAS, Stata, and SPSS formats.</p>
+          <a href="#" style="font-size:13px;font-weight:600">Read More →</a>
+        </div>
+        <div class="news-item">
+          <div class="news-date">May 17, 2023</div>
+          <h4>2022 Cross-Sectional Data Released</h4>
+          <p>The 2022 data is now available in SAS and Stata formats.</p>
+          <a href="#" style="font-size:13px;font-weight:600">Read More →</a>
+        </div>
+      </div>
+      <div class="news-col" data-scroll-anim style="transition-delay:90ms">
+        <h2>GSS in the News</h2>
+        <div class="news-item">
+          <div class="news-source">NORC.org</div>
+          <h4>GSS Creates Social Media Archive</h4>
+          <p>NORC gives social scientists an easy way to incorporate social media data into research.</p>
+          <div class="news-date">December 14, 2022</div>
+        </div>
+        <div class="news-item">
+          <div class="news-source">The Wall Street Journal</div>
+          <h4>Why This Economic Boom Can't Lift America's Spirits</h4>
+          <p>For the first time, Americans saying they're "not too happy" outnumber those saying they're "very happy," per the GSS.</p>
+          <div class="news-date">February 22, 2022</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNALISTS -->
+<section class="journalists">
+  <div class="container">
+    <p class="section-label" data-scroll-anim>Media Resources</p>
+    <h2 class="section-title" data-scroll-anim style="transition-delay:90ms">For Journalists</h2>
+    <p class="section-body" data-scroll-anim style="transition-delay:180ms">The GSS is frequently referenced in the New York Times, the Wall Street Journal, and the Associated Press. We provide expert context and data access for media inquiries.</p>
+    <a href="#" class="btn" data-scroll-anim style="margin-top:24px;background:white;color:var(--dark);transition-delay:270ms">GSS Media Room</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <p style="font-size:15px;font-weight:600;color:rgba(255,255,255,0.85)">GSS — General Social Survey</p>
+        <p class="footer-p">NORC at the University of Chicago<br>300 E. Randolph St., Suite 4600<br>Chicago, IL 60601</p>
+        <p class="footer-p" style="margin-top:8px"><a href="mailto:GSS@norc.org" style="color:var(--primary)">GSS@norc.org</a></p>
+      </div>
+      <div>
+        <div class="footer-heading">Data</div>
+        <ul class="footer-links"><li><a href="#">Get the Data</a></li><li><a href="#">Data Explorer</a></li><li><a href="#">Documentation</a></li></ul>
+      </div>
+      <div>
+        <div class="footer-heading">Research</div>
+        <ul class="footer-links"><li><a href="#">Reports</a></li><li><a href="#">Bibliography</a></li><li><a href="#">Newsletters</a></li></ul>
+      </div>
+      <div>
+        <div class="footer-heading">About</div>
+        <ul class="footer-links"><li><a href="#">About the GSS</a></li><li><a href="#">Media Room</a></li><li><a href="#">Contact</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright © 2026 NORC at the University of Chicago. All rights reserved.</p>
+      <div style="display:flex;gap:24px"><a href="#" style="font-size:13px;color:rgba(255,255,255,0.35)">Terms</a><a href="#" style="font-size:13px;color:rgba(255,255,255,0.35)">Privacy</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- ──── ARRIVAL MOTION RUNTIME ──── -->
+<script>
+(function() {
+  'use strict';
+  /* Honour prefers-reduced-motion */
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return;
+
+  /* ── 1. Hero enter (on-load) ── */
+  const heroEls = document.querySelectorAll('[data-anim="enterUp"]');
+  requestAnimationFrame(() => {
+    heroEls.forEach((el) => {
+      setTimeout(() => el.classList.add('entered'), parseInt(el.style.transitionDelay || '0') + 120);
+    });
+  });
+
+  /* ── 2. Nav scroll state ── */
+  const nav = document.getElementById('site-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 80);
+  }, { passive: true });
+
+  /* ── 3. Hero parallax (arrival register: −35vh over 80% range) ── */
+  const heroPhoto = document.getElementById('hero-photo');
+  const heroEl = document.getElementById('hero');
+  const heroScrim = document.getElementById('hero-scrim');
+  if (heroPhoto && heroEl) {
+    window.addEventListener('scroll', () => {
+      const rect = heroEl.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(1, -rect.top / (rect.height * 0.8)));
+      const translateY = progress * 35; /* vh units applied as percentage */
+      heroPhoto.style.transform = `translateY(${translateY}%)`;
+      /* Scrim deepens as hero exits */
+      const opacity = 0.68 + (progress * (0.85 - 0.68));
+      heroScrim.style.background = `linear-gradient(to right, rgba(53,52,53,${opacity.toFixed(2)}) 48%, rgba(53,52,53,${(opacity * 0.2).toFixed(2)}) 100%)`;
+    }, { passive: true });
+  }
+
+  /* ── 4. Scroll-triggered section entrances ── */
+  const scrollEls = document.querySelectorAll('[data-scroll-anim]');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  scrollEls.forEach(el => io.observe(el));
+
+  /* ── 5. Stat countups [data-countup] on IO trigger ── */
+  const countEls = document.querySelectorAll('[data-countup]');
+  const countIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.countup, 10);
+      const suffix = el.dataset.suffix || '';
+      const format = el.dataset.format;
+      const duration = 1400;
+      const start = performance.now();
+      const tick = (now) => {
+        const progress = Math.min(1, (now - start) / duration);
+        /* easeOutExpo */
+        const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+        const current = Math.round(eased * target);
+        if (format === 'abbr' && current >= 1000) {
+          el.textContent = (current / 1000).toFixed(0) + 'K+';
+        } else {
+          el.textContent = current.toLocaleString() + suffix;
+        }
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      countIO.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  countEls.forEach(el => countIO.observe(el));
+
+  /* ── 6. Image hover detail (editorial micro-anim) ── */
+  const explorerImg = document.querySelector('.explorer-img');
+  if (explorerImg) {
+    explorerImg.style.transition = 'box-shadow 0.4s, transform 0.4s cubic-bezier(0.42,0,0,1)';
+  }
+
+})();
+</script>
+
+</body>
+</html>

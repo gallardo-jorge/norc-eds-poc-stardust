@@ -1,0 +1,39 @@
+{
+  "_provenance": {
+    "writtenBy": "stardust:extract",
+    "writtenAt": "2026-06-18T16:40:04.796Z",
+    "readArtifacts": ["https://gss.norc.org/"],
+    "stardustVersion": "0.10.0"
+  },
+  "discovery": {
+    "method": "direct-url",
+    "fetchTechnique": "headless-chromium",
+    "sitemapFound": false,
+    "totalDiscovered": 1,
+    "filteredAsJunk": [],
+    "selected": ["https://gss.norc.org/"],
+    "cut": [],
+    "userChoice": "--single (uplift single-page mode)"
+  },
+  "consent": {
+    "method": "osano-cmp-banner-detected",
+    "dismissed": false,
+    "note": "Osano CMP detected but not dismissed — screenshots captured after partial render"
+  },
+  "crawl": {
+    "pages": [
+      {
+        "url": "https://gss.norc.org/",
+        "slug": "home",
+        "httpStatus": 200,
+        "fetchedAt": "2026-06-18T16:40:04.796Z",
+        "waitMode": "medium",
+        "waitMs": 4198,
+        "renderedBy": "playwright@1.61.0",
+        "screenshotViewport": "stardust/current/assets/media/gss_home_viewport.png",
+        "htmlBytes": 114918
+      }
+    ],
+    "failures": []
+  }
+}

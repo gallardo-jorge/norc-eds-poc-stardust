@@ -1,0 +1,37 @@
+{
+  "_provenance": {
+    "writtenBy": "stardust:direct (via stardust:uplift)",
+    "writtenAt": "2026-06-18T16:46:00.000Z",
+    "mode": "Mode A — brand-faithful",
+    "variants": ["A", "B", "C"]
+  },
+  "colors": {
+    "background": "#f2f0ee",
+    "surface": "#ffffff",
+    "primary": "#f3901d",
+    "secondary": "#74a391",
+    "text": "#333333",
+    "textInverted": "#ffffff",
+    "surfaceDark": "#353435",
+    "linkHover": "#985100",
+    "muted": "#868797"
+  },
+  "typography": {
+    "headingFont": "Open Sans",
+    "bodyFont": "Open Sans",
+    "h1": { "size": "52px", "weight": "700" },
+    "h2": { "size": "32px", "weight": "600" },
+    "h3": { "size": "22px", "weight": "500" },
+    "body": { "size": "16px", "weight": "400" }
+  },
+  "rounded": "4px",
+  "spacing": {
+    "sectionPadding": { "desktop": "64px", "mobile": "40px" },
+    "contentMaxWidth": "1200px"
+  },
+  "extensions": {
+    "componentStyle": { "style": "flat-institutional", "era": "2025-now" },
+    "voice": { "tone": "authoritative-data-forward", "cta": "direct-imperative" },
+    "motifs": { "borderRadius": "4px", "shadows": "minimal", "gradients": false }
+  }
+}

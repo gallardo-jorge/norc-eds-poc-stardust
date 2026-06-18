@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "skills": {
+    "direct": {
+      "source": "adobe/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/stardust/skills/direct/SKILL.md",
+      "computedHash": "fa77592f1030614601af5d6403f722066a0d923d05b4d6d91da5b8a40940c4dd"
+    },
+    "extract": {
+      "source": "adobe/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/stardust/skills/extract/SKILL.md",
+      "computedHash": "6516927360080e9c8ee4e61c51d7f0fc2bf2fdda5acbad255a10c84e62655feb"
+    },
+    "prototype": {
+      "source": "adobe/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/stardust/skills/prototype/SKILL.md",
+      "computedHash": "44ea6b430dbe5cf379e80a48c26d07003c7bd0920769b492f92a00f0660e6ab1"
+    },
+    "stardust": {
+      "source": "adobe/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/stardust/skills/stardust/SKILL.md",
+      "computedHash": "75c8421c37c4c249120d29a5e106a5924453da9f25808d41f3c5bcf806008885"
+    },
+    "uplift": {
+      "source": "adobe/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/stardust/skills/uplift/SKILL.md",
+      "computedHash": "3abd7efe1778d1564b1375b30c8357be42af8068745e9a432213613e5ab48bd1"
+    }
+  }
+}

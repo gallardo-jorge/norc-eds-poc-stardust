@@ -1,0 +1,116 @@
+{
+  "_provenance": {
+    "writtenBy": "stardust:extract",
+    "writtenAt": "2026-06-18T16:42:00.000Z",
+    "readArtifacts": [
+      "https://gss.norc.org/",
+      "stardust/current/pages/home.json"
+    ],
+    "synthesizedInputs": [],
+    "stardustVersion": "0.10.0",
+    "notes": "Single-page extract (--single flag from uplift). All values captured from home page live render via Playwright."
+  },
+  "site": {
+    "name": "GSS — General Social Survey",
+    "tagline": "Since 1972, NORC's General Social Survey has been one of the nation's most rigorous and widely used sources of data on the attitudes, behaviors, and attributes of the American public.",
+    "originUrl": "https://gss.norc.org"
+  },
+  "logo": {
+    "source": "img",
+    "sourceSelector": "header img[src*='gss-logo']",
+    "localPath": "stardust/current/assets/logo.png",
+    "format": "png",
+    "intrinsicWidth": 183,
+    "intrinsicHeight": 92,
+    "synthesized": false,
+    "synthesizedBasis": null
+  },
+  "palette": [
+    { "role": "background", "value": "#f2f0ee", "rgb": "rgb(242,240,238)", "name": "Warm Off-White", "sources": ["page body background", "section backgrounds"], "count": 11 },
+    { "role": "surface", "value": "#ffffff", "rgb": "rgb(255,255,255)", "name": "White", "sources": ["card backgrounds", "content areas"], "count": 8 },
+    { "role": "primary", "value": "#f3901d", "rgb": "rgb(243,144,29)", "name": "GSS Orange", "sources": ["hero 50th anniversary panel bg", "accent text", "CTA buttons"], "count": 8 },
+    { "role": "secondary", "value": "#74a391", "rgb": "rgb(116,163,145)", "name": "Muted Teal", "sources": ["secondary accents, decorative elements"], "count": 5 },
+    { "role": "text", "value": "#333333", "rgb": "rgb(51,51,51)", "name": "Body Dark", "sources": ["body text primary"], "count": 295 },
+    { "role": "text-inverted", "value": "#ffffff", "rgb": "rgb(255,255,255)", "name": "White Text", "sources": ["text on orange/dark backgrounds"], "count": 19 },
+    { "role": "surface-dark", "value": "#353435", "rgb": "rgb(53,52,53)", "name": "Near-Black", "sources": ["dark nav/footer elements"], "count": 2 },
+    { "role": "link-hover", "value": "#985100", "rgb": "rgb(152,81,0)", "name": "Burnt Orange", "sources": ["hover states on orange text/links"], "count": 22 },
+    { "role": "muted", "value": "#868797", "rgb": "rgb(134,151,145)", "name": "Sage Grey", "sources": ["secondary decorative elements"], "count": 3 }
+  ],
+  "type": {
+    "headingFamily": { "name": "Open Sans", "fallback": "sans-serif", "source": "computed from h3 elements" },
+    "bodyFamily": { "name": "Open Sans", "fallback": "sans-serif", "source": "computed from p elements" },
+    "secondaryFamily": { "name": "Roboto", "fallback": "sans-serif", "source": "utility/UI elements" },
+    "sizes": {
+      "h3": "24px",
+      "body": "16px"
+    },
+    "weights": {
+      "h3": "500",
+      "body": "400"
+    },
+    "scaleAudit": {
+      "kind": "ad-hoc",
+      "note": "Only H3 headings visible in DOM. H1/H2 may be embedded in images or carousel components. Scale appears flat."
+    }
+  },
+  "spacing": {
+    "sectionPadding": { "note": "Compact; sections appear to use ~24–40px vertical padding, consistent with packed/data-dense register" },
+    "contentMaxWidth": "~1200px"
+  },
+  "motifs": {
+    "borderRadius": {
+      "primary": "4px",
+      "sources": ["buttons"],
+      "secondary": null,
+      "pill": "50% (circle elements only)",
+      "note": "Effectively flat/minimal. No card radius, no input radius — borderRadius is not a signature motif."
+    },
+    "shadows": {
+      "primary": "none",
+      "note": "No observable box-shadow on cards or containers. Completely flat elevation."
+    },
+    "gradients": {
+      "present": false
+    },
+    "commonPatterns": ["carousel-hero", "card", "sidebar-widget-list", "horizontal-nav", "announcement-feed", "news-feed"]
+  },
+  "componentStyle": {
+    "buttons": {
+      "shape": "nearly-square (4px radius)",
+      "style": "flat-filled",
+      "primaryBg": "#f3901d",
+      "primaryText": "#ffffff",
+      "textTransform": "uppercase (GET THE DATA)"
+    },
+    "cards": { "style": "flat, no shadow, on warm off-white background" },
+    "nav": { "style": "horizontal, plain text links, no background on individual items" }
+  },
+  "systemComponents": [
+    { "name": "site-header", "description": "Two-logo header: GSS logo left, NORC logo right, horizontal nav below" },
+    { "name": "hero-carousel", "description": "Full-width image carousel (1200×500) with orange 50th Anniversary panel overlay, auto-rotating" },
+    { "name": "site-footer", "description": "NORC address + email + NSF logo + NORC logo + FAQ/Terms/Privacy links" }
+  ],
+  "iconFont": {
+    "family": "Font Awesome 5 Free",
+    "source": "stylesheet",
+    "use": "UI icons (arrow, social, etc.)"
+  },
+  "voice": {
+    "heroHeadline": "GSS 50th Anniversary — Celebrating 50 years!",
+    "heroSubcopy": "Since 1972, NORC's General Social Survey has been one of the nation's most rigorous and widely used sources of data on the attitudes, behaviors, and attributes of the American public.",
+    "primaryCTALabel": "GET THE DATA",
+    "secondaryCTALabel": "Start Exploring",
+    "firstParagraph": "The 2024 GSS Cross-section data, featuring a multi-mode design, is now available. These data, collected between April and December of 2024, include historically repeated measures and new data related to digital societies, national identity and citizenship, and mental health stigma.",
+    "ctaSamples": ["GET THE DATA", "Start Exploring", "Find out more", "GSS Media Room", "View All", "Learn More"],
+    "navItems": ["About", "Data", "Documentation", "Media", "For Survey Participants", "50th Anniversary", "GSS Data Explorer", "Contact"],
+    "footerHeadings": ["Supported by", "FAQ", "Terms and Conditions", "Privacy"]
+  },
+  "voiceTable": {
+    "tone": "institutional, factual, understated",
+    "register": "academic/research publication",
+    "capitalization": "mixed — title case for headings, ALL CAPS for primary CTAs",
+    "sentenceLength": "long (compound sentences with technical detail)",
+    "personality": "authoritative, data-forward, non-promotional"
+  },
+  "register": "brand"
+}
